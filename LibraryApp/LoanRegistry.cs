@@ -19,15 +19,13 @@
         public bool Lend(int number)
         {
             Book? book = GetBook(number);
-            if (book == null) return false;
-            return book.Lend();
+            return book != null && book.Lend();
         }
 
         public bool Return(int number)
         {
             Book? book = GetBook(number);
-            if (book == null) return false;
-            return book.Return();
+            return book != null && book.Return();
         }
 
         public bool RemoveBook(int number)
@@ -40,7 +38,7 @@
 
         private Book? GetBook(int number)
         {
-            int index = number - 1;
+            var index = number - 1;
             if (index < 0 || index >= _books.Count) return null;
             return _books[index];
         }
