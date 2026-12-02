@@ -1,35 +1,48 @@
-﻿namespace LibraryApp;
-
-public class LoanRegistry
+﻿namespace LibraryApp
 {
-    private readonly List<Book> _books = new List<Book>();
-    public int Count => _books.Count;
-
-    public void AddBook(Book book)
+    public class LoanRegistry
     {
-        _books.Add(book);
-    }
+        private readonly List<Book> _books = new List<Book>();
 
-    public Book[] GetAllBooks()
-    {
-        return _books.ToArray();
-    }
+        public int Count => _books.Count;
 
-    public bool Lend(int number)
-    {
-        Book? book = GetBook(number);
-        return book.Lend();
-    }
+        public void AddBook(Book book)
+        {
+            _books.Add(book);
+        }
 
-    public bool Return(int number)
-    {
-        var book = GetBook(number);
-        return book.Return();
-    }
+        public Book[] GetBooks()
+        {
+            return _books.ToArray();
+        }
 
-    private Book GetBook(int number)
-    {
-        var index = number - 1;
-        return _books[index];
+        public bool Lend(int number)
+        {
+            Book? book = GetBook(number);
+            if (book == null) return false;
+            return book.Lend();
+        }
+
+        public bool Return(int number)
+        {
+            Book? book = GetBook(number);
+            if (book == null) return false;
+            return book.Return();
+        }
+
+        public bool RemoveBook(int number)
+        {
+            Book? book = GetBook(number);
+            if (book == null || book.IsLoaned) return false;
+            _books.Remove(book);
+            return true;
+        }
+
+        private Book? GetBook(int number)
+        {
+            int index = number - 1;
+            if (index < 0 || index >= _books.Count) return null;
+            return _books[index];
+        }
     }
 }
