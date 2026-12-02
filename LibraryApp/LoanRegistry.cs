@@ -9,7 +9,7 @@ public class LoanRegistry
     {
         _books.Add(book);
     }
-    
+
     public Book[] GetAllBooks()
     {
         return _books.ToArray();
@@ -23,15 +23,13 @@ public class LoanRegistry
 
     public bool Return(int number)
     {
-        Book? book = GetBook(number);
+        var book = GetBook(number);
         return book.Return();
     }
 
     private Book GetBook(int number)
     {
-        int index = number - 1;
+        var index = number - 1;
         return _books[index];
     }
-    
-
 }
