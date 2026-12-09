@@ -4,6 +4,7 @@
   <Project Path="Clicker/Clicker.csproj" />
   <Project Path="Demo/Demo.csproj" />
   <Project Path="Demo2/Demo2.csproj" />
+  <Project Path="LibraryAPI/LibraryAPI.csproj" />
   <Project Path="LibraryApp/LibraryApp.csproj" />
   <Project Path="RockPaperScissors/RockPaperScissors.csproj" />
   <Folder Name="/Gruppeoppgaver/">
