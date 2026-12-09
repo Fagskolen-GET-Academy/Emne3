@@ -2,25 +2,25 @@
 
 public class Clicker
 {
-    private int points;
+    public int Points;
 
-    public Clicker()
+    public Clicker(int points)
     {
-        points = 0;
+        Points = points;
     }
 
     public void increasePoints()
     {
-        points++;
+        Points++;
     }
     
     public void decreasePoints()
     {
-        points--;
+        Points--;
     }
     
     public void showPoints()
     {
-        Console.WriteLine(points);
+        Console.WriteLine(Points);
     }
 }
