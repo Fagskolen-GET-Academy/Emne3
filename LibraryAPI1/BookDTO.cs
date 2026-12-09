@@ -1,6 +1,6 @@
 ﻿using LibraryApp;
 
-namespace LibraryAPI;
+namespace LibraryAPI1;
 
 public class BookDto
 {
@@ -8,8 +8,7 @@ public class BookDto
     public string Title { get; }
     public string Author { get; }
     public bool IsLoaned { get; }
-    
-    
+
     public BookDto(int number, Book book)
     {
         Number = number;
